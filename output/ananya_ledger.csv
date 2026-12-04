@@ -1,0 +1,7 @@
+bill_id,date,amount,type,base_points,multiplier_applied,birthday_bonus,points_change,running_balance,ytd_spend,tier_after,explanation
+B1,2026-01-10,1200,purchase,120,False,0,120,120,1200,Standard,Rs 1200 -> 120 base
+B2,2026-02-14,2450,purchase,245,False,0,245,365,3650,Standard,Rs 2450 -> 245 base
+B3,2026-03-05,1800,purchase,180,False,100,280,645,5450,Gold,Rs 1800 -> 180 base + 100 birthday bonus (YTD Rs 5450 >= 5000 -> Gold from next bill)
+B4,2026-03-20,960,purchase,96,True,0,144,789,6410,Gold,Rs 960 -> 96 base x 1.5 (Gold) = 144
+B5,2026-04-02,735,purchase,73,True,0,109,898,7145,Gold,Rs 735 -> 73 base x 1.5 (Gold) = 109.5 -> 109
+B6,2026-04-10,-960,return,0,False,0,-144,754,6185,Gold,Return of B4 (Rs 960) -> -144 pts (Gold retained)

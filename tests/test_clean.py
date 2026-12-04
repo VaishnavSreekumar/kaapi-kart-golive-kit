@@ -147,5 +147,5 @@ def test_customers_clean_csv_mobile_dtype_and_length(pipeline_results):
         keep_default_na=False,
         encoding="utf-8",
     )
-    assert reloaded["mobile"].dtype == object
-    assert reloaded["mobile"].apply(lambda val: isinstance(val, str) and len(val) == 10).all()
+    assert pd.api.types.is_string_dtype(reloaded["mobile"])
+    assert reloaded["mobile"].map(lambda m: len(m) == 10 and m.isdigit()).all()

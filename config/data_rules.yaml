@@ -1,0 +1,27 @@
+# Data cleaning and validation rules (A1, A7, A8)
+city_aliases:
+  bangalore: Bangalore
+  bengaluru: Bangalore
+  chennai: Chennai
+  hyderabad: Hyderabad
+
+valid_cities:
+  - Bangalore
+  - Chennai
+
+mobile:
+  country_code: "91"
+  length: 10
+  valid_start_digits:
+    - "6"
+    - "7"
+    - "8"
+    - "9"
+
+test_record_markers:
+  names:
+    - "test"
+  mobiles:
+    - "9999999999"
+  email_domains:
+    - "kaapikart.in"

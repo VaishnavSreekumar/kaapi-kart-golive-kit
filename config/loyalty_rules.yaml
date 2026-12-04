@@ -1,0 +1,7 @@
+points_per_rupees: 10          # 1 point per Rs 10, rounded down
+gold_threshold_spend: 5000     # calendar-year spend
+gold_multiplier: 1.5           # applied to bills AFTER the threshold bill, rounded down
+multiplier_applies_to: base_points   # A-rule: floor(floor(amount/10) * 1.5)
+birthday_bonus: 100            # first bill in birthday month, once per year
+gold_valid_until: "12-31"
+returns_reduce_spend: true

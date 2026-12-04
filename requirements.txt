@@ -1,0 +1,7 @@
+pandas
+PyYAML
+pytest
+Jinja2
+playwright
+tabulate
+markdown

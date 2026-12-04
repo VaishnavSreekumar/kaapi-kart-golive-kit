@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+.ruff_cache/
+scratch/
+*.png
+output/*
+!output/.gitkeep
+!output/ananya_ledger.csv
+!output/Vaishnav_Sreekumar_VIT_Bhopal.pdf

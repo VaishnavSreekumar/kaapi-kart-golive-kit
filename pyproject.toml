@@ -1,0 +1,12 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kaapi-kart-golive-kit"
+version = "0.1.0"
+description = "Reproducible analytics and reporting kit for Kaapi Kart go-live"
+requires-python = ">=3.11"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>{{ meta.title }}</title>
+  <style>
+    :root {
+      --accent: {{ meta.accent_color }};
+      --accent-soft: #f5efe9;
+      --border: #ddd4cc;
+      --text: #221d1a;
+      --muted: #665c55;
+      --bg-stripe: #faf7f4;
+      --grey-bg: #eceff1;
+      --grey-fg: #37474f;
+      --amber-bg: #fff3cd;
+      --amber-fg: #8a5300;
+    }
+
+    @page {
+      size: A4;
+      margin: 14mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 10pt;
+      line-height: 1.42;
+      color: var(--text);
+      margin: 0;
+      padding: 0;
+    }
+
+    h1, h2, h3 {
+      color: var(--accent);
+      margin-top: 0;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    h2 {
+      font-size: 13pt;
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 4px;
+      margin-top: 14px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    h2 .time-tag {
+      font-size: 8.5pt;
+      font-weight: 500;
+      color: var(--muted);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 10px;
+    }
+
+    h3 {
+      font-size: 10.5pt;
+      margin-top: 10px;
+      margin-bottom: 5px;
+    }
+
+    p, ul, ol {
+      margin-top: 4px;
+      margin-bottom: 6px;
+    }
+
+    ul, ol {
+      padding-left: 18px;
+    }
+
+    li {
+      margin-bottom: 2px;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .cover-strip {
+      border-top: 4px solid var(--accent);
+      border-bottom: 1px solid var(--border);
+      background: var(--accent-soft);
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      border-radius: 4px;
+    }
+
+    .cover-title {
+      font-size: 16pt;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 0 0 3px 0;
+    }
+
+    .cover-subtitle {
+      font-size: 9.5pt;
+      color: var(--muted);
+      margin: 0 0 8px 0;
+    }
+
+    .cover-meta {
+      font-size: 9pt;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .glance-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      padding: 8px 12px;
+      border-radius: 3px;
+    }
+
+    .glance-title {
+      font-size: 8.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .glance-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 14px;
+      font-size: 9.2pt;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6px 0 10px 0;
+      font-size: 8.7pt;
+    }
+
+    thead {
+      display: table-header-group;
+    }
+
+    tr {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    th {
+      background: var(--accent);
+      color: #ffffff;
+      text-align: left;
+      padding: 5px 6px;
+      font-weight: 600;
+      border: 1px solid var(--accent);
+    }
+
+    td {
+      padding: 4px 6px;
+      border: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tbody tr:nth-child(even) {
+      background: var(--bg-stripe);
+    }
+
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .nowrap {
+      white-space: nowrap;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 3px;
+      font-size: 8pt;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge-fix {
+      background: var(--grey-bg);
+      color: var(--grey-fg);
+    }
+
+    .badge-ask {
+      background: var(--amber-bg);
+      color: var(--amber-fg);
+    }
+
+    .callout {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 8px 12px;
+      margin: 8px 0;
+      border-radius: 3px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .answer-hero {
+      font-size: 12pt;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .email-card {
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-top: 6px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .email-header {
+      background: var(--accent-soft);
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 9.2pt;
+    }
+
+    .email-header div {
+      margin-bottom: 2px;
+    }
+
+    .email-body {
+      padding: 10px 12px;
+      background: #ffffff;
+      font-size: 9.6pt;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .keep-together {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    #task1-section table {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .clean-table {
+      font-size: 8.2pt;
+    }
+
+    .clean-table th:nth-child(3),
+    .clean-table td:nth-child(3) {
+      width: 14%;
+    }
+
+    .clean-table th:nth-child(8),
+    .clean-table td:nth-child(8) {
+      width: 12%;
+    }
+
+    .clean-table th:nth-child(10),
+    .clean-table td:nth-child(10) {
+      width: 13%;
+    }
+
+    .page-break {
+      break-before: page;
+      page-break-before: always;
+    }
+
+    blockquote {
+      margin: 6px 0;
+      padding: 7px 10px;
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      font-style: italic;
+    }
+
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 8.6pt;
+      background: #f2ede8;
+      padding: 1px 3px;
+      border-radius: 2px;
+    }
+
+    .small-note {
+      font-size: 8.5pt;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Cover Strip -->
+  <div class="cover-strip">
+    <div class="cover-title">{{ meta.title }}</div>
+    <div class="cover-subtitle">{{ meta.subtitle }}</div>
+    <div class="cover-meta">
+      <strong>Candidate:</strong> {{ meta.author }} &nbsp;|&nbsp;
+      <strong>College:</strong> {{ meta.college }} &nbsp;|&nbsp;
+      <strong>Date:</strong> {{ meta.date }} &nbsp;|&nbsp;
+      <strong>Repo:</strong> <a href="{{ meta.repo_url }}">{{ meta.repo_url }}</a>
+    </div>
+    <div class="glance-box">
+      <div class="glance-title">Answers at a Glance</div>
+      <div class="glance-grid">
+        <div><strong>Go-Live:</strong> 4 weeks across 12 stores + Shopify ({{ glance.risk_count }} key risks)</div>
+        <div><strong>Data Audit:</strong> {{ glance.issue_count }} data issues logged, {{ glance.usable_customers }} unique usable customers</div>
+        <div><strong>Ananya Loyalty:</strong> {{ glance.final_points }} points, {{ glance.final_tier }} tier</div>
+        <div><strong>Win-Back:</strong> WhatsApp primary + {{ glance.holdout_pct }}% hold-out control</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Task 1 -->
+  <section id="task1-section">
+    <h2>Task 1 — 4-Week Go-Live Plan</h2>
+    {{ task1_html | safe }}
+  </section>
+
+  <!-- 3. Task 2 -->
+  <section>
+    <h2>Task 2 — Customer Data Audit &amp; Cleaning</h2>
+
+    <h3>Issues Log ({{ glance.issue_count }} Issues: {{ glance.fix_myself_count }} Fix Myself, {{ glance.ask_client_count }} Ask Client)</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Issue</th>
+          <th>Rows</th>
+          <th>Fix Applied</th>
+          <th>Owner</th>
+          <th>Reason for Owner</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in issues_rows %}
+        <tr>
+          <td class="nowrap"><strong>{{ row.issue_id }}</strong></td>
+          <td>{{ row.issue }}</td>
+          <td>{{ row.rows }}</td>
+          <td>{{ row.fix_applied }}</td>
+          <td>
+            {% if row.owner == "Ask client" %}
+              <span class="badge badge-ask">Ask client</span>
+            {% else %}
+              <span class="badge badge-fix">Fix myself</span>
+            {% endif %}
+          </td>
+          <td>{{ row.reason_for_owner }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <h3>Questions to send Neha (by Day 5)</h3>
+    {{ task2_questions_html | safe }}
+
+    <h3>Cleaned Customer Profiles ({{ glance.usable_customers }} Usable, {{ glance.whatsapp_optin_count }} WhatsApp Opted-In)</h3>
+    <table class="clean-table keep-together">
+      <thead>
+        <tr>
+          <th>Xeno ID</th>
+          <th>Source IDs</th>
+          <th>Name</th>
+          <th>Mobile</th>
+          <th>Email</th>
+          <th>DOB</th>
+          <th>City</th>
+          <th>Sources</th>
+          <th>WA</th>
+          <th>Flags</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in clean_rows %}
+        <tr>
+          <td class="nowrap"><strong>{{ row.xeno_id }}</strong></td>
+          <td>{{ row.source_customer_ids }}</td>
+          <td>{{ row.name }}</td>
+          <td class="nowrap">{{ row.mobile }}</td>
+          <td>{{ row.email }}</td>
+          <td class="nowrap">{{ row.dob }}</td>
+          <td>{{ row.city }}</td>
+          <td>{{ row.sources }}</td>
+          <td>{{ row.whatsapp_optin }}</td>
+          <td>{{ row.flags }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <div class="two-col">
+      <div>
+        <h3>Excluded Rows ({{ excluded_rows | length }})</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Mobile</th>
+              <th>Reason</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in excluded_rows %}
+            <tr>
+              <td class="nowrap">{{ row.customer_id }}</td>
+              <td>{{ row.name }}</td>
+              <td class="nowrap">{{ row.mobile }}</td>
+              <td>{{ row.exclusion_reason }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h3>Count Waterfall ({{ waterfall_summary }})</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Step</th>
+              <th class="num">Rows Remaining</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in waterfall_rows %}
+            <tr>
+              <td>{{ row.step }}</td>
+              <td class="num"><strong>{{ row.rows_remaining }}</strong></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="small-note">
+      Mobile is Xeno's customer key, so C002/C007 is one profile either way; the count stays 6.
+    </p>
+  </section>
+
+  <!-- 4. Task 3a -->
+  <section class="keep-together">
+    <h2>Task 3a — Ananya Rao Loyalty Ledger</h2>
+
+    <div class="callout">
+      <div class="answer-hero">Final Answer: {{ glance.final_points }} points &middot; {{ glance.final_tier }}</div>
+      <div class="small-note">
+        <strong>Assumption A2:</strong> Gold {{ loyalty_rules.gold_multiplier }}x multiplier is applied to rounded-down base points
+        (floor(floor(amount / {{ loyalty_rules.points_per_rupees }}) * {{ loyalty_rules.gold_multiplier }})).
+        Alternative reading (multiplying unrounded amount/10) yields <strong>{{ alt_b5_points }}</strong> on B5 and <strong>{{ alt_final_points }} points</strong> overall — confirm with Neha.
+      </div>
+    </div>
+
+    <table class="keep-together">
+      <thead>
+        <tr>
+          <th>Bill</th>
+          <th>Date</th>
+          <th class="num">Amount</th>
+          <th>Type</th>
+          <th class="num">Base</th>
+          <th>Gold 1.5x</th>
+          <th class="num">Bday</th>
+          <th class="num">Pts +/-</th>
+          <th class="num">Balance</th>
+          <th class="num">YTD Spend</th>
+          <th>Tier</th>
+          <th>Explanation</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in ledger_rows %}
+        <tr>
+          <td class="nowrap"><strong>{{ row.bill_id }}</strong></td>
+          <td class="nowrap">{{ row.date }}</td>
+          <td class="num">{{ row.amount }}</td>
+          <td>{{ row.type }}</td>
+          <td class="num">{{ row.base_points }}</td>
+          <td>{{ "Yes" if row.multiplier_applied in [True, "True", "true"] else "No" }}</td>
+          <td class="num">{{ row.birthday_bonus }}</td>
+          <td class="num"><strong>{{ row.points_change }}</strong></td>
+          <td class="num"><strong>{{ row.running_balance }}</strong></td>
+          <td class="num">{{ row.ytd_spend }}</td>
+          <td class="nowrap">{{ row.tier_after }}</td>
+          <td>{{ row.explanation }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 5. Task 3b -->
+  <section class="page-break">
+    <h2>Task 3b — Win-Back Campaign Plan</h2>
+    {{ task3b_html | safe }}
+  </section>
+
+  <!-- 6. Task 4 -->
+  <section>
+    <h2>Task 4 — Client Escalation &amp; Referral Reply</h2>
+    <div class="email-card">
+      <div class="email-header">
+        <div><strong>To:</strong> {{ email.to }}</div>
+        <div><strong>CC:</strong> {{ email.cc }}</div>
+        <div><strong>Subject:</strong> {{ email.subject }}</div>
+      </div>
+      <div class="email-body">
+        {{ email.body_html | safe }}
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Appendix -->
+  <section class="page-break">
+    <h2>Appendix — Assumptions &amp; Reproducibility</h2>
+
+    {{ assumptions_html | safe }}
+
+    <div class="callout">
+      <h3>How This Was Produced</h3>
+      <ul>
+        <li><strong>Repository:</strong> <a href="{{ meta.repo_url }}">{{ meta.repo_url }}</a></li>
+        <li><strong>Reproducible Build:</strong> <code>make all</code> (or <code>python -m kaapi all</code>) regenerates cleaned CSVs, loyalty ledger, HTML, PDF, and runs all automated checks.</li>
+        <li><strong>Verification:</strong> {{ test_count }} automated <code>pytest</code> checks passing against ground-truth outputs.</li>
+      </ul>
+    </div>
+  </section>
+
+</body>
+</html>

@@ -1,0 +1,7 @@
+bill_id,date,store,amount,type,returns_bill
+B1,2026-01-10,Indiranagar,1200,purchase,
+B2,2026-02-14,Website,2450,purchase,
+B3,2026-03-05,Indiranagar,1800,purchase,
+B4,2026-03-20,Koramangala,960,purchase,
+B5,2026-04-02,Website,735,purchase,
+B6,2026-04-10,Koramangala,960,return,B4

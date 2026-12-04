@@ -1,0 +1,11 @@
+customer_id,name,mobile,email,dob,city,source,whatsapp_optin
+C001,Ananya Rao,9876543210,ananya.rao@gmail.com,14-03-1998,Bangalore,Store – Indiranagar,Yes
+C002,Rahul Menon,+91 98450 11223,rahul.m@yahoo,1995-07-22,Bengaluru,Website,Yes
+C003,Ananya Rao,919876543210,ananya.rao@gmail.com,14/03/1998,Bangalore,Website,Yes
+C004,Priya S,98765,priya.s@gmail.com,31-02-1999,Chennai,Store – T Nagar,No
+C005,Karthik,9003456789,,,chennai,Store – Adyar,Yes
+C006,Meera Iyer,9123456780,meera.iyer@outlook.com,05-11-2027,Chennai,Website,Yes
+C007,Arjun Nair,09845011223,arjun.nair@gmail.com,22-07-1995,Bangalore,Store – Koramangala,Yes
+C008,Test User,9999999999,test@kaapikart.in,01-01-1990,Bangalore,Store – Indiranagar,Yes
+C009,Sneha Reddy,7012345678,sneha.reddy@gmail.com,1997-12-09,Hyderabad,Website,No
+C010,Vikram J,8123456789,vikram.j@gmail.com,18-08-1992,Bangalore,Store – Koramangala,Yes

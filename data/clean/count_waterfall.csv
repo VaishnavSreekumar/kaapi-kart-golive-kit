@@ -1,0 +1,6 @@
+step,rows_remaining
+Raw input,10
+Test record removed,9
+Invalid mobile removed,8
+Exact duplicate mobile merged,7
+Shared mobile merged,6

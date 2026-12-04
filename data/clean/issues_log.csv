@@ -1,0 +1,13 @@
+issue_id,issue,rows,fix_applied,owner,reason_for_owner
+I01,Internal test record in customer export,C008,Excluded from clean dataset (A8),Fix myself,"Obvious QA/test markers (Test User, 9999999999, @kaapikart.in)."
+I02,Truncated / invalid mobile number,C004,Excluded from clean dataset (A1),Ask client,Missing digits cannot be inferred from the data itself.
+I03,"Non-standard mobile formatting (+91, spaces, leading 0/91)","C002, C003, C007",Normalised to 10-digit Indian mobile (A1),Fix myself,Deterministic formatting cleanup.
+I04,Duplicate customer across store and web,"C001, C003","Merged into one profile; union of sources kept (A1, A3)",Fix myself,"Same mobile, name, and email across channels."
+I05,Shared mobile across different customer names,"C002, C007",Merged on mobile key; flagged 'Shared mobile – confirm owner with client',Ask client,Identity conflict cannot be resolved from the data itself.
+I06,Malformed email address (missing TLD),C002,Cleared invalid email; valid email kept on merge if present,Fix myself,Invalid email cleared; can't guess domain; valid email retained from merged record; capture correct email at next interaction.
+I07,Missing email and/or DOB,C005,Kept record with blank email/DOB; no birthday bonus until DOB added (A7),Fix myself,Client has no extra data either; keep customer (mobile valid) and capture email/DOB via store or WhatsApp later.
+I08,Invalid or future date of birth,"C004 (invalid date), C006 (future date)",Set DOB to blank; excluded from birthday bonus until corrected (A7),Ask client,True birth date cannot be determined from an impossible/future date.
+I09,"Mixed DOB date formats (DD-MM-YYYY, DD/MM/YYYY, YYYY-MM-DD)","C002, C003, C009 (non DD-MM-YYYY); all DOBs normalised",Normalised to ISO YYYY-MM-DD,Fix myself,Unambiguous date format standardisation.
+I10,Inconsistent city naming / casing,"C002, C005",Normalised via config/data_rules.yaml aliases,Fix myself,Deterministic spelling/casing standardisation.
+I11,Customer city outside store footprint (Bangalore/Chennai),C009 (Hyderabad),Kept record and flagged 'outside store footprint',Fix myself,Valid website customer; kept and flagged so store-specific offers exclude them.
+I12,Missing SMS opt-in / DND consent column,ALL,Flagged at dataset level before SMS campaign launch,Ask client,Marketing consent / DND status cannot be inferred from POS/web data.

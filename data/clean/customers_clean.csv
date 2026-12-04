@@ -1,0 +1,7 @@
+xeno_id,source_customer_ids,name,mobile,email,dob,city,sources,whatsapp_optin,flags
+KK-0001,"C001, C003",Ananya Rao,9876543210,ananya.rao@gmail.com,1998-03-14,Bangalore,Store – Indiranagar; Website,Yes,Merged C001+C003
+KK-0002,"C002, C007",To confirm: Rahul Menon / Arjun Nair,9845011223,arjun.nair@gmail.com,1995-07-22,Bangalore,Website; Store – Koramangala,Yes,Shared mobile – confirm owner with client
+KK-0003,C005,Karthik,9003456789,,,Chennai,Store – Adyar,Yes,Incomplete profile (no email/DOB)
+KK-0004,C006,Meera Iyer,9123456780,meera.iyer@outlook.com,,Chennai,Website,Yes,Future DOB (2027) removed – ask client
+KK-0005,C009,Sneha Reddy,7012345678,sneha.reddy@gmail.com,1997-12-09,Hyderabad,Website,No,Outside store cities (website customer)
+KK-0006,C010,Vikram J,8123456789,vikram.j@gmail.com,1992-08-18,Bangalore,Store – Koramangala,Yes,
